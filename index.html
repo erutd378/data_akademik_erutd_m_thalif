@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAKAD — Data Akademik ERUTD M. THALIF</title>
+<style>
+  :root{
+    --yellow:#FFC107;
+    --yellow-dark:#E0A800;
+    --yellow-light:#FFF8E1;
+    --yellow-soft:#FFFDE7;
+    --ink:#1F1B0F;
+    --muted:#6B5E2E;
+    --white:#FFFFFF;
+    --border:#F0D97A;
+    --danger:#C62828;
+    --shadow:0 8px 28px rgba(180,140,0,.18);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:
+      radial-gradient(circle at 10% 0%, #FFF9D6 0%, transparent 45%),
+      radial-gradient(circle at 100% 10%, #FFF3B0 0%, transparent 40%),
+      #FFFBEA;
+    color:var(--ink);
+    min-height:100vh;
+    padding-bottom:60px;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+
+  header{
+    background:linear-gradient(120deg,#FFD54F 0%, #FFC107 45%, #F5B300 100%);
+    padding:28px 24px 70px;
+    position:relative;
+    box-shadow:0 6px 24px rgba(200,160,0,.25);
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;inset:auto 0 -1px 0;height:38px;
+    background:#FFFBEA;
+    border-radius:50% 50% 0 0 / 100% 100% 0 0;
+  }
+  header .wrap{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+  .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{
+    width:58px;height:58px;border-radius:16px;background:#1F1B0F;color:var(--yellow);
+    display:grid;place-items:center;font-weight:800;font-size:22px;letter-spacing:-1px;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+    overflow:hidden;flex:0 0 auto;
+    border:3px solid rgba(255,255,255,.7);
+  }
+  .logo img{width:100%;height:100%;object-fit:cover;border-radius:13px}
+  .brand h1{font-size:22px;line-height:1.2}
+  .brand p{font-size:13px;color:#4A3D0A;font-weight:600;margin-top:2px}
+  .student-card{
+    margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 24px;
+    background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.8);
+    padding:14px 18px;border-radius:14px;
+    backdrop-filter:blur(4px);
+    font-size:13.5px;font-weight:600;color:#2B2408;
+  }
+  .student-card span b{color:#1F1B0F}
+
+  .nav-shell{max-width:1180px;margin:-44px auto 0;padding:0 20px;position:relative;z-index:5}
+  nav{
+    display:flex;gap:8px;flex-wrap:wrap;
+    background:var(--white);padding:10px;border-radius:18px;
+    box-shadow:var(--shadow);border:1px solid var(--border);
+  }
+  nav button{
+    flex:1 1 190px;
+    border:none;cursor:pointer;
+    padding:14px 16px;border-radius:12px;
+    background:transparent;color:#5A4B12;
+    font-weight:700;font-size:14.5px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:.22s;font-family:inherit;
+  }
+  nav button:hover{background:var(--yellow-light);color:#1F1B0F}
+  nav button.active{
+    background:linear-gradient(135deg,#FFD54F,#FFB300);
+    color:#1F1B0F;
+    box-shadow:0 6px 16px rgba(230,180,0,.45);
+  }
+  nav button .dot{
+    width:8px;height:8px;border-radius:50%;background:#C9A227;opacity:.55;flex:0 0 auto;
+  }
+  nav button.active .dot{background:#1F1B0F;opacity:1}
+  .nav-badge{
+    font-size:11px;background:#1F1B0F;color:#FFE07A;
+    padding:2px 8px;border-radius:999px;margin-left:4px;
+  }
+
+  main{max-width:1180px;margin:22px auto 0;padding:0 20px}
+  .view{display:none;animation:fade .3s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .panel{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px;
+    margin-bottom:18px;
+  }
+  .panel-head{
+    display:flex;flex-wrap:wrap;gap:12px;
+    align-items:center;justify-content:space-between;
+    margin-bottom:16px;padding-bottom:14px;
+    border-bottom:2px dashed var(--border);
+  }
+  .panel-head h2{font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .panel-head h2 .badge{
+    font-size:11.5px;font-weight:800;background:var(--yellow);
+    color:#1F1B0F;padding:4px 10px;border-radius:999px;
+  }
+  .hint{font-size:12.5px;color:var(--muted);font-weight:600}
+  .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
+  thead th{
+    background:linear-gradient(180deg,#FFE07A,#FFD24A);
+    color:#2B2306;font-weight:800;text-align:left;
+    padding:12px 12px;font-size:12.5px;letter-spacing:.3px;
+    white-space:nowrap;border-bottom:2px solid #E6B800;
+  }
+  tbody td{padding:11px 12px;border-bottom:1px solid #F6EBC0;vertical-align:middle}
+  tbody tr:nth-child(even){background:#FFFDF3}
+  tbody tr:hover{background:var(--yellow-soft)}
+  tbody tr:last-child td{border-bottom:none}
+  .row-check{
+    width:18px;height:18px;cursor:pointer;accent-color:#E0A800;vertical-align:middle;
+  }
+  td.cell-check{width:44px;text-align:center}
+  .mk-code{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:12.5px;color:#7A6400}
+  .mk-name{font-weight:600}
+  .mk-sem{display:inline-block;font-size:11px;font-weight:800;background:#FFF1B8;color:#7A6400;padding:2px 8px;border-radius:999px;margin-left:4px}
+  .pill{
+    display:inline-block;padding:3px 10px;border-radius:999px;
+    font-size:11.5px;font-weight:800;border:1px solid transparent;
+    white-space:nowrap;
+  }
+  .pill-a{background:#E8F5E9;color:#1B5E20;border-color:#A5D6A7}
+  .pill-b{background:#FFF8E1;color:#8D6E00;border-color:#FFE082}
+  .pill-c{background:#FFF3E0;color:#A05A00;border-color:#FFCC80}
+  .pill-d{background:#FFEBEE;color:#B71C1C;border-color:#EF9A9A}
+  .pill-e{background:#F3E5F5;color:#6A1B9A;border-color:#CE93D8}
+  .pill-sks{background:#FFFDE7;color:#7A6400;border-color:#F0D97A}
+  .meta-line{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .meta-line .chip{
+    background:var(--yellow-light);border:1px solid var(--border);
+    border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#5A4B12;
+  }
+  .meta-line .chip b{color:#1F1B0F}
+
+  .btn{
+    border:none;cursor:pointer;font-weight:800;font-size:13.5px;
+    padding:12px 20px;border-radius:12px;transition:.2s;
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:inherit;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{
+    background:linear-gradient(135deg,#FFD54F,#FFB300);
+    color:#1F1B0F;box-shadow:0 6px 16px rgba(230,180,0,.45);
+  }
+  .btn-primary:hover{filter:brightness(1.04)}
+  .btn-ghost{
+    background:var(--white);border:1.5px solid var(--border);color:#6B5E2E;
+  }
+  .btn-ghost:hover{background:var(--yellow-light)}
+  .btn-danger{
+    background:#FDECEA;border:1.5px solid #EF9A9A;color:#B71C1C;
+  }
+  .btn-danger:hover{background:#FFCDD2}
+  .btn-sm{padding:8px 14px;font-size:12.5px;border-radius:10px}
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    margin-top:16px;
+  }
+  .toolbar .left{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .count-label{font-size:12.5px;font-weight:700;color:var(--muted)}
+
+  .sks-rekap{
+    display:flex;flex-wrap:wrap;gap:10px;
+    background:linear-gradient(135deg,#FFF8D6,#FFF2B8);
+    border:1px solid var(--border);border-radius:14px;
+    padding:14px 16px;margin-bottom:16px;
+  }
+  .sks-rekap .box{
+    flex:1 1 160px;background:var(--white);border:1px solid var(--border);
+    border-radius:12px;padding:12px 14px;text-align:center;
+  }
+  .sks-rekap .box .num{
+    font-size:26px;font-weight:900;color:#1F1B0F;line-height:1.1;
+  }
+  .sks-rekap .box .num small{font-size:13px;font-weight:700;color:#8D6E00}
+  .sks-rekap .box .lbl{
+    font-size:11.5px;font-weight:800;color:var(--muted);margin-top:4px;
+    text-transform:uppercase;letter-spacing:.4px;
+  }
+  .sks-badge-inline{
+    display:inline-block;font-size:11px;font-weight:800;
+    background:var(--yellow);color:#1F1B0F;
+    padding:3px 9px;border-radius:999px;margin-left:6px;
+  }
+
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(31,27,15,.55);
+    display:none;align-items:center;justify-content:center;
+    padding:20px;z-index:100;backdrop-filter:blur(3px);
+  }
+  .modal-overlay.show{display:flex;animation:fade .2s ease}
+  .modal{
+    background:var(--white);border-radius:20px;
+    max-width:520px;width:100%;
+    box-shadow:0 24px 70px rgba(0,0,0,.35);
+    border:1px solid var(--border);
+    overflow:hidden;
+    max-height:90vh;display:flex;flex-direction:column;
+  }
+  .modal-head{
+    background:linear-gradient(135deg,#FFD54F,#FFB300);
+    padding:18px 22px;display:flex;align-items:center;gap:12px;
+    flex:0 0 auto;
+  }
+  .modal-head .icon{
+    width:42px;height:42px;border-radius:12px;background:#1F1B0F;color:var(--yellow);
+    display:grid;place-items:center;font-size:20px;flex:0 0 auto;
+  }
+  .modal-head h3{font-size:17px}
+  .modal-body{padding:22px;font-size:14px;line-height:1.55;color:#3B3210;overflow-y:auto}
+  .modal-body .summary{
+    background:var(--yellow-soft);border:1px solid var(--border);
+    border-radius:12px;padding:14px;margin-top:14px;
+    max-height:200px;overflow:auto;font-size:12.5px;
+  }
+  .modal-body .summary ul{list-style:none;display:grid;gap:6px}
+  .modal-body .summary li{
+    display:flex;gap:8px;align-items:flex-start;
+    padding-bottom:6px;border-bottom:1px dashed var(--border);
+  }
+  .modal-body .summary li:last-child{border-bottom:none;padding-bottom:0}
+  .modal-body .summary li::before{content:"✓";color:#1B5E20;font-weight:800}
+  .modal-foot{
+    display:flex;gap:10px;justify-content:flex-end;
+    padding:16px 22px;border-top:1px solid var(--border);
+    background:#FFFDF6;flex:0 0 auto;
+  }
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120px);
+    background:#1F1B0F;color:#FFE07A;font-weight:700;font-size:13.5px;
+    padding:13px 22px;border-radius:12px;z-index:200;
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+    transition:transform .35s cubic-bezier(.2,.9,.3,1.3);
+    display:flex;align-items:center;gap:10px;max-width:90vw;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast .tick{
+    width:22px;height:22px;border-radius:50%;background:var(--yellow);
+    color:#1F1B0F;display:grid;place-items:center;font-size:13px;flex:0 0 auto;
+  }
+
+  .empty{text-align:center;padding:40px 20px;color:var(--muted)}
+  .empty .big{font-size:42px;margin-bottom:10px}
+  .empty p{font-size:13.5px;font-weight:600}
+
+  .saved-group{
+    border:1px solid var(--border);border-radius:14px;margin-bottom:14px;
+    overflow:hidden;background:var(--white);
+  }
+  .saved-group-head{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    padding:14px 16px;background:linear-gradient(180deg,#FFF8D6,#FFF2B8);
+    border-bottom:1px solid var(--border);
+  }
+  .saved-group-head .title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .saved-group-head .title .src{
+    font-size:11px;font-weight:800;background:var(--yellow);color:#1F1B0F;
+    padding:3px 9px;border-radius:999px;
+  }
+  .saved-group-head .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .saved-group .table-wrap{border:none;border-radius:0}
+  .edit-input{
+    width:100%;border:1.5px solid var(--border);border-radius:8px;
+    padding:7px 9px;font-size:12.5px;font-family:inherit;background:#FFFDF3;
+  }
+  .edit-input:focus{outline:2px solid var(--yellow);border-color:var(--yellow)}
+  .edit-row-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+  @media(max-width:900px){
+    .brand h1{font-size:20px}
+    .student-card{font-size:12.5px;gap:8px 18px}
+    nav button{flex:1 1 45%}
+  }
+  @media(max-width:640px){
+    header{padding:20px 14px 60px}
+    header::after{height:26px}
+    .brand{gap:10px}
+    .logo{width:48px;height:48px;border-radius:13px}
+    .brand h1{font-size:16.5px;line-height:1.25}
+    .brand p{font-size:11.5px}
+    .student-card{padding:12px 14px;font-size:12px;gap:6px 14px;border-radius:12px}
+    .nav-shell{padding:0 12px;margin-top:-38px}
+    nav{padding:8px;gap:6px;border-radius:16px}
+    nav button{
+      flex:1 1 100%;justify-content:flex-start;
+      padding:12px 14px;font-size:13.5px;border-radius:10px;
+    }
+    main{padding:0 12px;margin-top:16px}
+    .panel{padding:14px;border-radius:14px}
+    .panel-head{padding-bottom:12px;margin-bottom:12px}
+    .panel-head h2{font-size:15.5px}
+    .panel-head h2 .badge{font-size:10.5px;padding:3px 8px}
+    .hint{font-size:11.5px}
+    .meta-line .chip{font-size:11.5px;padding:6px 10px;flex:1 1 auto;text-align:center}
+    table{font-size:12.5px;min-width:640px}
+    thead th{padding:10px 9px;font-size:11.5px}
+    tbody td{padding:9px 9px}
+    .toolbar{flex-direction:column;align-items:stretch}
+    .toolbar .left{justify-content:center}
+    .toolbar > .btn{width:100%;justify-content:center}
+    .sks-rekap .box{flex:1 1 100%;padding:10px}
+    .sks-rekap .box .num{font-size:22px}
+    .modal-overlay{padding:12px}
+    .modal{border-radius:16px;max-height:94vh}
+    .modal-head{padding:14px 16px}
+    .modal-head h3{font-size:15px}
+    .modal-body{padding:16px;font-size:13px}
+    .modal-foot{flex-direction:column;padding:12px 16px}
+    .modal-foot .btn{width:100%;justify-content:center}
+    .saved-group-head{padding:12px}
+    .saved-group-head .title{font-size:13px}
+    .saved-group-head .actions{width:100%}
+    .saved-group-head .actions .btn{flex:1 1 auto;justify-content:center}
+    .edit-row-actions{flex-direction:column}
+    .edit-row-actions .btn{width:100%;justify-content:center}
+    .toast{font-size:12.5px;padding:11px 16px;bottom:16px}
+  }
+  @media(max-width:380px){
+    .brand h1{font-size:15px}
+    .logo{width:42px;height:42px}
+    nav button{font-size:12.5px;padding:10px 12px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" id="logoBox">
+        <img id="logoImg" src="logo-upi-yptk.png" alt="Logo UPI YPTK"
+             onerror="this.style.display='none';document.getElementById('logoFallback').style.display='grid'">
+        <span id="logoFallback" style="display:none">Y</span>
+      </div>
+      <div>
+        <h1>Universitas Putra Indonesia "YPTK"</h1>
+        <p>SIAKAD — Jadwal Perkuliahan, Transkrip Nilai &amp; Kurikulum</p>
+      </div>
+    </div>
+    <div class="student-card">
+      <span>Nama: <b>ERUTD M. THALIF</b></span>
+      <span>NIM: <b>21101152630241</b></span>
+      <span>Prodi: <b>Teknik Informatika S1</b></span>
+      <span>Angkatan: <b>2021</b></span>
+      <span>Program: <b>Reguler</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="nav-shell">
+  <nav id="mainNav">
+    <button class="active" data-view="matkul2026"><span class="dot"></span>Matkul 2026</button>
+    <button data-view="transkrip"><span class="dot"></span>Transkrip Nilai</button>
+    <button data-view="kurikulum"><span class="dot"></span>Kurikulum</button>
+    <button data-view="tersimpan"><span class="dot"></span>Data Tersimpan <span class="nav-badge" id="savedCountBadge">0</span></button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- VIEW: MATKUL 2026 -->
+  <section class="view active" id="view-matkul2026">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Jadwal Perkuliahan 2026 <span class="badge">Ganjil 2026/2027</span></h2>
+        <div class="hint">KRS Tervalidasi • 5 Mata Kuliah / 16 SKS</div>
+      </div>
+      <div class="meta-line">
+        <div class="chip">Periode: <b>21 Sep 2026 – 01 Feb 2027</b></div>
+        <div class="chip">Total Jadwal: <b>5 Mata Kuliah / 16 SKS</b></div>
+        <div class="chip">Jenjang: <b>S1 / Reguler</b></div>
+      </div>
+      <div class="table-wrap">
+        <table id="table-matkul2026">
+          <thead>
+            <tr>
+              <th style="width:44px;text-align:center">✓</th>
+              <th>No</th><th>Hari</th><th>Jam</th><th>Kode</th>
+              <th>Mata Kuliah</th><th>Kelas</th><th>Ruang</th>
+              <th>Dosen Pengampu</th><th>SKS</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="toolbar">
+        <div class="left">
+          <button class="btn btn-ghost btn-sm" onclick="toggleAll('matkul2026', true)">Ceklis Semua</button>
+          <button class="btn btn-ghost btn-sm" onclick="toggleAll('matkul2026', false)">Batal Ceklis</button>
+          <span class="count-label" id="count-matkul2026">0 dipilih</span>
+        </div>
+        <button class="btn btn-primary" onclick="openSaveModal('matkul2026')">💾 Simpan Data Terpilih</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: TRANSKRIP -->
+  <section class="view" id="view-transkrip">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Transkrip Nilai Akademik <span class="badge">50 MK • 136 SKS</span></h2>
+        <div class="hint">Daftar Hasil Studi Mahasiswa Lintas Periode</div>
+      </div>
+      <div class="meta-line">
+        <div class="chip">Fakultas: <b>Ilmu Komputer</b></div>
+        <div class="chip">Prodi: <b>Teknik Informatika S1</b></div>
+        <div class="chip">IPK: <b>2,55</b></div>
+        <div class="chip">MK Mengulang: <b>9</b></div>
+        <div class="chip">Total SKS: <b>136</b></div>
+      </div>
+      <div id="transkrip-groups"></div>
+      <div class="toolbar">
+        <div class="left">
+          <button class="btn btn-ghost btn-sm" onclick="toggleAll('transkrip', true)">Ceklis Semua</button>
+          <button class="btn btn-ghost btn-sm" onclick="toggleAll('transkrip', false)">Batal Ceklis</button>
+          <span class="count-label" id="count-transkrip">0 dipilih</span>
+        </div>
+        <button class="btn btn-primary" onclick="openSaveModal('transkrip')">💾 Simpan Data Terpilih</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: KURIKULUM -->
+  <section class="view" id="view-kurikulum">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Kurikulum Teknik Informatika <span class="badge">BP 2020</span></h2>
+        <div class="hint">Mata Kuliah dan Persyaratan — FILKOM UPI "YPTK"</div>
+      </div>
+      <div id="kurikulum-groups"></div>
+      <div class="toolbar">
+        <div class="left">
+          <button class="btn btn-ghost btn-sm" onclick="toggleAll('kurikulum', true)">Ceklis Semua</button>
+          <button class="btn btn-ghost btn-sm" onclick="toggleAll('kurikulum', false)">Batal Ceklis</button>
+          <span class="count-label" id="count-kurikulum">0 dipilih</span>
+        </div>
+        <button class="btn btn-primary" onclick="openSaveModal('kurikulum')">💾 Simpan Data Terpilih</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: TERSIMPAN -->
+  <section class="view" id="view-tersimpan">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Data Tersimpan <span class="badge" id="savedTotalBadge">0 data</span></h2>
+        <div class="hint">Gabungan data dari Matkul 2026, Transkrip Nilai &amp; Kurikulum</div>
+      </div>
+
+      <div class="sks-rekap" id="sksRekap">
+        <div class="box">
+          <div class="num" id="rekapTotalSKS">0 <small>SKS</small></div>
+          <div class="lbl">Total SKS Terkumpul</div>
+        </div>
+        <div class="box">
+          <div class="num" id="rekapMatkul2026">0 <small>SKS</small></div>
+          <div class="lbl">Dari Matkul 2026</div>
+        </div>
+        <div class="box">
+          <div class="num" id="rekapTranskrip">0 <small>SKS</small></div>
+          <div class="lbl">Dari Transkrip Nilai</div>
+        </div>
+        <div class="box">
+          <div class="num" id="rekapKurikulum">0 <small>SKS</small></div>
+          <div class="lbl">Dari Kurikulum</div>
+        </div>
+      </div>
+
+      <div id="saved-groups"></div>
+      <div class="toolbar">
+        <div class="left">
+          <button class="btn btn-danger btn-sm" onclick="clearAllSaved()">🗑 Hapus Semua Data Tersimpan</button>
+        </div>
+        <button class="btn btn-ghost" onclick="switchView('matkul2026')">← Kembali ke Matkul 2026</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL SIMPAN -->
+<div class="modal-overlay" id="modalSave">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="icon">💾</div>
+      <h3>Konfirmasi Simpan Data</h3>
+    </div>
+    <div class="modal-body">
+      <p>Yakin data yang dicentang akan disimpan? Data akan otomatis masuk ke menu <b>Data Tersimpan</b> dan digabung dengan data yang sudah ada sebelumnya.</p>
+      <div class="summary" id="saveSummary"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeSaveModal()">Batal</button>
+      <button class="btn btn-primary" onclick="confirmSave()">✅ Ya, Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDIT -->
+<div class="modal-overlay" id="modalEdit">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="icon">✏️</div>
+      <h3>Edit Data Tersimpan</h3>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:12px;font-size:12.5px;color:#6B5E2E">Ubah isi kolom sesuai kebutuhan, lalu klik Simpan Perubahan.</p>
+      <div id="editForm"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeEditModal()">Batal</button>
+      <button class="btn btn-primary" onclick="confirmEdit()">✅ Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="tick">✓</div>
+  <span id="toastMsg">Berhasil disimpan</span>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   DATA DARI PDF
+   ========================================================= */
+var DATA_MATKUL_2026 = [
+  {no:1, hari:"Senin", jam:"08:00 s.d. 10:25", kode:"KKIF13002", mk:"Animasi Komputer dan Multimedia", sem:"Semester 1", kelas:"IF-U", ruang:"LAB-6", dosen:"Riska Robianto S,Kom, M,Kom", sks:3},
+  {no:2, hari:"Selasa", jam:"16:00 s.d. 17:40", kode:"PBKF84215", mk:"Skripsi (*Khusus Akt 2019-2021)", sem:"Semester 7", kelas:"IF-UL", ruang:"D15", dosen:"Team", sks:4},
+  {no:3, hari:"-", jam:"- s.d. -", kode:"KBKF53305", mk:"Jaringan Komputer", sem:"Semester 5", kelas:"TUTORIAL", ruang:"-", dosen:"Hadi Syahputra (1) S,Kom, M,Kom", sks:3},
+  {no:4, hari:"-", jam:"- s.d. -", kode:"PPKF53101", mk:"IT Banking", sem:"Semester 5", kelas:"TUTORIAL", ruang:"-", dosen:"Harkamsyah Andrianof S,Kom, M,Kom", sks:3},
+  {no:5, hari:"Jum'at", jam:"13:30 s.d. 16:00", kode:"PUIF33009", mk:"Interaksi Manusia dan Komputer", sem:"Semester 3", kelas:"IF-3", ruang:"H14", dosen:"Nurmaliana Pohan S,Kom., M,Kom", sks:3}
+];
+
+var DATA_TRANSKRIP = [
+  {periode:"Ganjil 2021/2022", program:"Reguler", sks:15, ips:"3,00", items:[
+    {no:1, kode:"KKKF13101", mk:"Kalkulus (Calculus)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:2, kode:"KKKF13102", mk:"Fisika Dasar (Basic Physics)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:3, kode:"KKKF13106", mk:"Algoritma dan Pemrograman I (Algorithm and Programming I)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:4, kode:"PKKF12102", mk:"Bahasa Indonesia (Indonesian)", sks:2, grade:"B", bobot:"3,00", mutu:"6,00"},
+    {no:5, kode:"PKKF12103", mk:"Bahasa Inggris I (English I)", sks:2, grade:"B", bobot:"3,00", mutu:"6,00"},
+    {no:6, kode:"PKKF12220", mk:"Pendidikan Pancasila (Five Principles of Nationhood)", sks:2, grade:"B", bobot:"3,00", mutu:"6,00"}
+  ]},
+  {periode:"Genap 2021/2022", program:"Reguler", sks:18, ips:"2,56", items:[
+    {no:7, kode:"KKKF23111", mk:"Matematika Diskrit (Mathematics of Diskrit)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:8, kode:"KKKF23116", mk:"Database Lanjut (Database Cont)", sks:3, grade:"A", bobot:"4,00", mutu:"12,00"},
+    {no:9, kode:"KKKF23311", mk:"Organisasi dan Arsitektur Komputer (Computer Organization and Architecture)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:10, kode:"PBKF23016", mk:"Pemrograman Aplikasi (Application Program)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:11, kode:"PKKF22104", mk:"Pendidikan Agama dan Etika (Educational of Religion and Ethics)", sks:2, grade:"B", bobot:"3,00", mutu:"6,00"},
+    {no:12, kode:"PKKF22205", mk:"Bahasa Inggris II (English II)", sks:2, grade:"C", bobot:"2,00", mutu:"4,00"},
+    {no:13, kode:"PKKF22206", mk:"Pendidikan Kewarganegaraan (Citizenship Education)", sks:2, grade:"B", bobot:"3,00", mutu:"6,00"}
+  ]},
+  {periode:"Genap 2021/2022", program:"Siskom", sks:6, ips:"3,00", items:[
+    {no:14, kode:"KKKF13103", mk:"Pengantar Teknologi Informasi (Intro. of Information Technology) *Nilai tertinggi (pernah mengulang)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:15, kode:"KKKF13316", mk:"Database (Intro. of Information Technology) *Nilai tertinggi (pernah mengulang)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"}
+  ]},
+  {periode:"Ganjil 2022/2023", program:"Reguler", sks:7, ips:"1,71", items:[
+    {no:16, kode:"KKKF32216", mk:"Rekayasa Perangkat Lunak I (Software Engineering I)", sks:2, grade:"D", bobot:"1,00", mutu:"2,00"},
+    {no:17, kode:"KKKF33108", mk:"Komputer dan Masyarakat (Computer and Society)", sks:2, grade:"C", bobot:"2,00", mutu:"4,00"},
+    {no:18, kode:"KKKF33110", mk:"Struktur Data (Data Structures)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"}
+  ]},
+  {periode:"Genap 2022/2023", program:"Reguler", sks:5, ips:"2,40", items:[
+    {no:19, kode:"KBKF43216", mk:"Web Desain (Web Design)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:20, kode:"KKKF42120", mk:"Rekayasa Perangkat Lunak II (Software Engineering II)", sks:2, grade:"B", bobot:"3,00", mutu:"6,00"}
+  ]},
+  {periode:"Ganjil 2023/2024", program:"Reguler", sks:6, ips:"2,00", items:[
+    {no:21, kode:"KKKF42118", mk:"Kompleksitas dan Strategi Algoritmi (Complexity and Algorithmic Strategies)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:22, kode:"KBKF73001", mk:"Pemodelan dan Simulasi (Modelling and Simulation)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"}
+  ]},
+  {periode:"Genap 2023/2024", program:"Reguler", sks:14, ips:"2,00", items:[
+    {no:23, kode:"BBKF62102", mk:"Kecakapan Antar Personal (Interpersonal Skills)", sks:2, grade:"C", bobot:"2,00", mutu:"4,00"},
+    {no:24, kode:"KBKF63108", mk:"Mobile Programming (Mobile Programming)", sks:3, grade:"D", bobot:"1,00", mutu:"3,00"},
+    {no:25, kode:"KKKF63125", mk:"Enterprise Resource Planning (Enterprise Resource Planning)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:26, kode:"PPKF63102", mk:"IT Management (IT Management)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:27, kode:"PPKF63113", mk:"Virtual Private Network (CCNA) (Virtual Private Network (CCNA))", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"}
+  ]},
+  {periode:"Ganjil 2023/2024", program:"Siskom", sks:9, ips:"2,33", items:[
+    {no:28, kode:"KKKF23107", mk:"Algoritma dan Pemrograman II (Algorithm and Programming II) *Nilai tertinggi (pernah mengulang)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:29, kode:"KKKF33313", mk:"Probabilitas dan Statistika (Probability and Statistics) *Nilai tertinggi (pernah mengulang)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:30, kode:"KKKF43516", mk:"Sistem Operasi Lanjut (Operating System Cont) *Nilai tertinggi (pernah mengulang)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"}
+  ]},
+  {periode:"Ganjil 2024/2025", program:"Reguler", sks:12, ips:"2,00", items:[
+    {no:31, kode:"KBKF53115", mk:"Web Programming (Web Programming)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:32, kode:"KBKF53304", mk:"Grafika Komputer dan Visualisasi (Computer Graphics and Visualization)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:33, kode:"KKKF53106", mk:"Data Mining (Data Mining)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:34, kode:"KKKF73111", mk:"Sistem Infrastruktur (Infrastructure Systems)", sks:3, grade:"D", bobot:"1,00", mutu:"3,00"}
+  ]},
+  {periode:"Genap 2024/2025", program:"Reguler", sks:11, ips:"3,73", items:[
+    {no:35, kode:"KBKF62112", mk:"Hak dan Kepemilikan Intelektual (Intellectual Property Right)", sks:3, grade:"A", bobot:"4,00", mutu:"12,00"},
+    {no:36, kode:"KKKF63127", mk:"Data Warehouse (Data Warehouse)", sks:3, grade:"A", bobot:"4,00", mutu:"12,00"},
+    {no:37, kode:"PPKF63103", mk:"IT Preneuer (IT Preneuer)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:38, kode:"BBKF72101", mk:"Kerja Praktek (Field Study)", sks:2, grade:"A", bobot:"4,00", mutu:"8,00"}
+  ]},
+  {periode:"Ganjil 2025/2026", program:"Reguler", sks:9, ips:"2,00", items:[
+    {no:39, kode:"KKJF33005", mk:"Pemrograman Berorientasi Objek (Object Oriented Programming)", sks:3, grade:"E", bobot:"0,00", mutu:"0,00"},
+    {no:40, kode:"KBKF82002", mk:"IT Audit (IT Audit)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:41, kode:"PPKF73104", mk:"IT Business Management (IT Business Management)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"}
+  ]},
+  {periode:"Genap 2025/2026", program:"Reguler", sks:14, ips:"3,00", items:[
+    {no:42, kode:"KBKF43102", mk:"Otomata dan Teori Bahasa Formal (Automata and Formal Language Theory)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:43, kode:"KBKF43116", mk:"Artificial Intelligence (2016-2021) (Artificial Intelligence)", sks:3, grade:"C", bobot:"2,00", mutu:"6,00"},
+    {no:44, kode:"KKKF43315", mk:"Pemrograman Berorientasi Objek Lanj (Object Oriented Programming Cont)", sks:3, grade:"A", bobot:"4,00", mutu:"12,00"},
+    {no:45, kode:"PBKF42016", mk:"Supply Chain Management (*Akt 2019) (Supply Chain Management)", sks:2, grade:"B", bobot:"3,00", mutu:"6,00"},
+    {no:46, kode:"PUIF43016", mk:"Sistem Operasi (Operating Systems)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"}
+  ]},
+  {periode:"Ganjil 2025/2026", program:"Siskom", sks:10, ips:"2,80", items:[
+    {no:47, kode:"KBKF52016", mk:"Metodologi Penelitian (Research Methods) *Nilai tertinggi (pernah mengulang)", sks:2, grade:"B", bobot:"3,00", mutu:"6,00"},
+    {no:48, kode:"KBKF52107", mk:"Pendidikan Karakter (Character Education) *Nilai tertinggi (pernah mengulang)", sks:2, grade:"C", bobot:"2,00", mutu:"4,00"},
+    {no:49, kode:"KBKF53103", mk:"Sistem Pengambilan Keputusan (Decision Support System) *Nilai tertinggi (pernah mengulang)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"},
+    {no:50, kode:"KKKF53309", mk:"Matriks dan Ruang Vektor (Matrix and Vectors) *Nilai tertinggi (pernah mengulang)", sks:3, grade:"B", bobot:"3,00", mutu:"9,00"}
+  ]}
+];
+
+var DATA_KURIKULUM = [
+  {semester:"Semester 1", total:21, items:[
+    {no:1, kode:"PKKF12104", mk:"Pendidikan Pancasila", sks:2, prasyarat:"-"},
+    {no:2, kode:"KKKF13101", mk:"Kalkulus", sks:3, prasyarat:"-"},
+    {no:3, kode:"KKKF13102", mk:"Fisika Dasar", sks:3, prasyarat:"-"},
+    {no:4, kode:"KKKF13105", mk:"Database", sks:3, prasyarat:"-"},
+    {no:5, kode:"PKKF12102", mk:"Bahasa Indonesia", sks:2, prasyarat:"-"},
+    {no:6, kode:"PKKF12103", mk:"Bahasa Inggris I", sks:2, prasyarat:"-"},
+    {no:7, kode:"KKKF13103", mk:"Pengantar Teknologi Informasi", sks:3, prasyarat:"-"},
+    {no:8, kode:"KKKF13104", mk:"Algoritma dan Pemrograman I", sks:3, prasyarat:"-"}
+  ]},
+  {semester:"Semester 2", total:null, items:[
+    {no:1, kode:"KKKF23109", mk:"Database Lanjut", sks:3, prasyarat:"Database"},
+    {no:2, kode:"KKKF23106", mk:"Organisasi dan Arsitektur Komputer", sks:3, prasyarat:"Pengantar Teknologi Informasi"},
+    {no:3, kode:"KKKF23107", mk:"Algoritma dan Pemrograman II", sks:3, prasyarat:"Algoritma dan Pemrograman I"},
+    {no:4, kode:"PKKF22106", mk:"Kewarganegaraan", sks:2, prasyarat:"-"},
+    {no:5, kode:"PKKF22101", mk:"Pendidikan Agama dan Etika", sks:2, prasyarat:"-"},
+    {no:6, kode:"PKKF22105", mk:"Bahasa Inggris II", sks:2, prasyarat:"-"},
+    {no:7, kode:"KKKF23108", mk:"Matematika Diskrit", sks:3, prasyarat:"-"}
+  ]}
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+var SAVED_KEY = "siakad_saved_data_v2";
+var savedItems = [];
+var currentSaveSource = null;
+var pendingItems = [];
+var editingId = null;
+var toastTimer = null;
+
+/* =========================================================
+   UTIL
+   ========================================================= */
+function $(id){ return document.getElementById(id); }
+
+function sumSKS(items){
+  return items.reduce(function(acc, it){ return acc + (Number(it.sks) || 0); }, 0);
+}
+
+function gradePill(g){
+  var map = {A:"pill-a", B:"pill-b", C:"pill-c", D:"pill-d", E:"pill-e"};
+  return '<span class="pill ' + (map[g] || "pill-b") + '">' + g + '</span>';
+}
+
+function escapeAttr(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/"/g,"&quot;")
+    .replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* =========================================================
+   RENDER: MATKUL 2026
+   ========================================================= */
+function renderMatkul2026(){
+  var tbody = document.querySelector("#table-matkul2026 tbody");
+  tbody.innerHTML = DATA_MATKUL_2026.map(function(m, i){
+    return '<tr data-source="matkul2026" data-index="' + i + '">' +
+      '<td class="cell-check"><input type="checkbox" class="row-check" data-source="matkul2026" data-index="' + i + '"></td>' +
+      '<td>' + m.no + '</td>' +
+      '<td>' + m.hari + '</td>' +
+      '<td>' + m.jam + '</td>' +
+      '<td><span class="mk-code">' + m.kode + '</span></td>' +
+      '<td><span class="mk-name">' + m.mk + '</span><span class="mk-sem">' + m.sem + '</span></td>' +
+      '<td>' + m.kelas + '</td>' +
+      '<td>' + m.ruang + '</td>' +
+      '<td>' + m.dosen + '</td>' +
+      '<td><span class="pill pill-sks">' + m.sks + ' SKS</span></td>' +
+    '</tr>';
+  }).join("");
+}
+
+/* =========================================================
+   RENDER: TRANSKRIP
+   ========================================================= */
+function renderTranskrip(){
+  var container = $("transkrip-groups");
+  container.innerHTML = DATA_TRANSKRIP.map(function(grp, gi){
+    var rows = grp.items.map(function(m, ii){
+      var idx = gi + "-" + ii;
+      return '<tr data-source="transkrip" data-index="' + idx + '">' +
+        '<td class="cell-check"><input type="checkbox" class="row-check" data-source="transkrip" data-index="' + idx + '" data-group="' + gi + '"></td>' +
+        '<td>' + m.no + '</td>' +
+        '<td><span class="mk-code">' + m.kode + '</span></td>' +
+        '<td class="mk-name">' + m.mk + '</td>' +
+        '<td>' + m.sks + '</td>' +
+        '<td>' + gradePill(m.grade) + '</td>' +
+        '<td>' + m.bobot + '</td>' +
+        '<td>' + m.mutu + '</td>' +
+      '</tr>';
+    }).join("");
+    return '<div class="panel" style="box-shadow:none;margin-bottom:16px;border:1px solid var(--border);padding:16px">' +
+      '<div class="panel-head" style="margin-bottom:10px">' +
+        '<h2 style="font-size:15.5px">' + grp.periode + ' <span class="badge">' + grp.program + '</span></h2>' +
+        '<div class="hint">' + grp.items.length + ' Mata Kuliah • ' + grp.sks + ' SKS • IPS: ' + grp.ips + '</div>' +
+      '</div>' +
+      '<div class="table-wrap"><table><thead><tr>' +
+        '<th style="width:44px;text-align:center">✓</th>' +
+        '<th>No</th><th>Kode MK</th><th>Mata Kuliah</th><th>SKS</th><th>Grade</th><th>Bobot</th><th>Mutu</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '</div>';
+  }).join("");
+}
+
+/* =========================================================
+   RENDER: KURIKULUM
+   ========================================================= */
+function renderKurikulum(){
+  var container = $("kurikulum-groups");
+  container.innerHTML = DATA_KURIKULUM.map(function(grp, gi){
+    var rows = grp.items.map(function(m, ii){
+      var idx = gi + "-" + ii;
+      return '<tr data-source="kurikulum" data-index="' + idx + '">' +
+        '<td class="cell-check"><input type="checkbox" class="row-check" data-source="kurikulum" data-index="' + idx + '" data-group="' + gi + '"></td>' +
+        '<td>' + m.no + '</td>' +
+        '<td><span class="mk-code">' + m.kode + '</span></td>' +
+        '<td class="mk-name">' + m.mk + '</td>' +
+        '<td><span class="pill pill-sks">' + m.sks + ' SKS</span></td>' +
+        '<td>' + (m.prasyarat === "-" ? '<span style="color:#999">—</span>' : m.prasyarat) + '</td>' +
+      '</tr>';
+    }).join("");
+    return '<div class="panel" style="box-shadow:none;margin-bottom:16px;border:1px solid var(--border);padding:16px">' +
+      '<div class="panel-head" style="margin-bottom:10px">' +
+        '<h2 style="font-size:15.5px">' + grp.semester + '</h2>' +
+        '<div class="hint">' + grp.items.length + ' Mata Kuliah' + (grp.total ? ' • Total ' + grp.total + ' SKS' : '') + '</div>' +
+      '</div>' +
+      '<div class="table-wrap"><table><thead><tr>' +
+        '<th style="width:44px;text-align:center">✓</th>' +
+        '<th>No</th><th>Kode</th><th>Nama Kuliah</th><th>SKS</th><th>Prasyarat</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '</div>';
+  }).join("");
+}
+
+/* =========================================================
+   CHECKBOX
+   ========================================================= */
+document.addEventListener("change", function(e){
+  if(e.target && e.target.classList.contains("row-check")) updateCounts();
+});
+
+function toggleAll(source, checked){
+  document.querySelectorAll('.row-check[data-source="' + source + '"]').forEach(function(cb){
+    cb.checked = checked;
+  });
+  updateCounts();
+}
+
+function updateCounts(){
+  ["matkul2026","transkrip","kurikulum"].forEach(function(src){
+    var n = document.querySelectorAll('.row-check[data-source="' + src + '"]:checked').length;
+    var el = $("count-" + src);
+    if(el) el.textContent = n + " dipilih";
+  });
+}
+
+function getSelected(source){
+  var checked = Array.prototype.slice.call(
+    document.querySelectorAll('.row-check[data-source="' + source + '"]:checked')
+  );
+  return checked.map(function(cb){
+    var idx = cb.dataset.index;
+    if(source === "matkul2026"){
+      var d = DATA_MATKUL_2026[Number(idx)];
+      return Object.assign({source:"matkul2026"}, d);
+    } else if(source === "transkrip"){
+      var parts = idx.split("-");
+      var grp = DATA_TRANSKRIP[Number(parts[0])];
+      var d2 = grp.items[Number(parts[1])];
+      return Object.assign({source:"transkrip", periode:grp.periode, program:grp.program}, d2);
+    } else if(source === "kurikulum"){
+      var parts2 = idx.split("-");
+      var grp2 = DATA_KURIKULUM[Number(parts2[0])];
+      var d3 = grp2.items[Number(parts2[1])];
+      return Object.assign({source:"kurikulum", semester:grp2.semester}, d3);
+    }
+    return null;
+  }).filter(Boolean);
+}
+
+/* =========================================================
+   SIMPAN
+   ========================================================= */
+function openSaveModal(source){
+  var selected = getSelected(source);
+  if(selected.length === 0){
+    showToast("Pilih minimal satu data terlebih dahulu!", true);
+    return;
+  }
+  currentSaveSource = source;
+  pendingItems = selected;
+  var summary = $("saveSummary");
+  var srcLabel = {matkul2026:"Matkul 2026", transkrip:"Transkrip Nilai", kurikulum:"Kurikulum"}[source];
+  var totalSKS = sumSKS(selected);
+  summary.innerHTML =
+    '<p style="margin-bottom:10px;font-weight:800;font-size:12.5px">' + srcLabel +
+    ' — ' + selected.length + ' data terpilih • Total <b>' + totalSKS + ' SKS</b>:</p>' +
+    '<ul>' + selected.map(function(item){
+      return '<li>' + (item.kode || "") + ' — ' + (item.mk || "") +
+        (item.sks ? " (" + item.sks + " SKS)" : "") + '</li>';
+    }).join("") + '</ul>';
+  $("modalSave").classList.add("show");
+}
+
+function closeSaveModal(){
+  $("modalSave").classList.remove("show");
+  pendingItems = [];
+  currentSaveSource = null;
+}
+
+function confirmSave(){
+  if(pendingItems.length === 0){ closeSaveModal(); return; }
+  var now = new Date().toLocaleString("id-ID");
+  var existingKeys = {};
+  savedItems.forEach(function(it){
+    existingKeys[it.source + "::" + it.kode + "::" + it.mk] = true;
+  });
+  var added = 0, addedSKS = 0;
+  pendingItems.forEach(function(item){
+    var key = item.source + "::" + item.kode + "::" + item.mk;
+    if(!existingKeys[key]){
+      savedItems.push(Object.assign({
+        id: "sv-" + Date.now() + "-" + Math.random().toString(36).slice(2,7),
+        savedAt: now
+      }, item));
+      existingKeys[key] = true;
+      added++;
+      addedSKS += Number(item.sks) || 0;
+    }
+  });
+  persist();
+  closeSaveModal();
+  renderSaved();
+  showToast(added > 0
+    ? added + " data (" + addedSKS + " SKS) berhasil disimpan"
+    : "Data sudah pernah tersimpan sebelumnya");
+}
+
+/* =========================================================
+   PERSIST & SAVED RENDER
+   ========================================================= */
+function persist(){
+  try{
+    localStorage.setItem(SAVED_KEY, JSON.stringify(savedItems));
+  }catch(e){}
+  updateSavedBadges();
+}
+
+function loadPersisted(){
+  try{
+    var raw = localStorage.getItem(SAVED_KEY);
+    if(raw) savedItems = JSON.parse(raw);
+  }catch(e){ savedItems = []; }
+  updateSavedBadges();
+}
+
+function updateSavedBadges(){
+  var el1 = $("savedCountBadge");
+  var el2 = $("savedTotalBadge");
+  if(el1) el1.textContent = savedItems.length;
+  if(el2) el2.textContent = savedItems.length + " data";
+  updateRekapSKS();
+}
+
+/* =========================================================
+   REKAP SKS (fungsi valid, tanpa spasi di nama)
+   ========================================================= */
+function updateRekapSKS(){
+  var total = sumSKS(savedItems);
+  var m2026 = sumSKS(savedItems.filter(function(it){ return it.source === "matkul2026"; }));
+  var tr    = sumSKS(savedItems.filter(function(it){ return it.source === "transkrip"; }));
+  var kur   = sumSKS(savedItems.filter(function(it){ return it.source === "kurikulum"; }));
+  function set(id, val){
+    var el = $(id);
+    if(el) el.innerHTML = val + ' <small>SKS</small>';
+  }
+  set("rekapTotalSKS", total);
+  set("rekapMatkul2026", m2026);
+  set("rekapTranskrip", tr);
+  set("rekapKurikulum", kur);
+}
+
+function renderSaved(){
+  var container = $("saved-groups");
+  if(savedItems.length === 0){
+    container.innerHTML = '<div class="empty"><div class="big">📂</div><p>Belum ada data tersimpan.<br>Pilih data pada menu Matkul 2026, Transkrip Nilai, atau Kurikulum lalu klik Simpan.</p></div>';
+    updateSavedBadges();
+    return;
+  }
+  var groups = [
+    {key:"matkul2026", label:"Matkul 2026"},
+    {key:"transkrip", label:"Transkrip Nilai"},
+    {key:"kurikulum", label:"Kurikulum Teknik Informatika"}
+  ];
+  var html = "";
+  groups.forEach(function(g){
+    var items = savedItems.filter(function(it){ return it.source === g.key; });
+    if(items.length === 0) return;
+    html += renderSavedGroup(g.key, g.label, items);
+  });
+  container.innerHTML = html;
+  updateSavedBadges();
+}
+
+function renderSavedGroup(sourceKey, label, items){
+  var groupSKS = sumSKS(items);
+  var thead = "", rows = "";
+  if(sourceKey === "matkul2026"){
+    thead = '<tr><th>No</th><th>Hari</th><th>Jam</th><th>Kode</th><th>Mata Kuliah</th><th>Kelas</th><th>Ruang</th><th>Dosen</th><th>SKS</th><th>Aksi</th></tr>';
+    rows = items.map(function(it, i){
+      return '<tr>' +
+        '<td>' + (i+1) + '</td><td>' + (it.hari||"-") + '</td><td>' + (it.jam||"-") + '</td>' +
+        '<td><span class="mk-code">' + (it.kode||"-") + '</span></td>' +
+        '<td class="mk-name">' + (it.mk||"-") + '</td>' +
+        '<td>' + (it.kelas||"-") + '</td><td>' + (it.ruang||"-") + '</td>' +
+        '<td>' + (it.dosen||"-") + '</td>' +
+        '<td><span class="pill pill-sks">' + (it.sks||"-") + ' SKS</span></td>' +
+        '<td><div class="edit-row-actions">' +
+          '<button class="btn btn-ghost btn-sm" onclick="openEditModal(\'' + it.id + '\')">✏️ Edit</button>' +
+          '<button class="btn btn-danger btn-sm" onclick="deleteSaved(\'' + it.id + '\')">🗑</button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join("");
+  } else if(sourceKey === "transkrip"){
+    thead = '<tr><th>Periode</th><th>No</th><th>Kode MK</th><th>Mata Kuliah</th><th>SKS</th><th>Grade</th><th>Bobot</th><th>Mutu</th><th>Aksi</th></tr>';
+    rows = items.map(function(it, i){
+      return '<tr>' +
+        '<td>' + (it.periode||"-") + ' (' + (it.program||"-") + ')</td>' +
+        '<td>' + (it.no||i+1) + '</td>' +
+        '<td><span class="mk-code">' + (it.kode||"-") + '</span></td>' +
+        '<td class="mk-name">' + (it.mk||"-") + '</td>' +
+        '<td>' + (it.sks||"-") + '</td>' +
+        '<td>' + gradePill(it.grade||"-") + '</td>' +
+        '<td>' + (it.bobot||"-") + '</td><td>' + (it.mutu||"-") + '</td>' +
+        '<td><div class="edit-row-actions">' +
+          '<button class="btn btn-ghost btn-sm" onclick="openEditModal(\'' + it.id + '\')">✏️ Edit</button>' +
+          '<button class="btn btn-danger btn-sm" onclick="deleteSaved(\'' + it.id + '\')">🗑</button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join("");
+  } else {
+    thead = '<tr><th>Semester</th><th>No</th><th>Kode</th><th>Nama Kuliah</th><th>SKS</th><th>Prasyarat</th><th>Aksi</th></tr>';
+    rows = items.map(function(it, i){
+      return '<tr>' +
+        '<td>' + (it.semester||"-") + '</td>' +
+        '<td>' + (it.no||i+1) + '</td>' +
+        '<td><span class="mk-code">' + (it.kode||"-") + '</span></td>' +
+        '<td class="mk-name">' + (it.mk||"-") + '</td>' +
+        '<td><span class="pill pill-sks">' + (it.sks||"-") + ' SKS</span></td>' +
+        '<td>' + (it.prasyarat||"—") + '</td>' +
+        '<td><div class="edit-row-actions">' +
+          '<button class="btn btn-ghost btn-sm" onclick="openEditModal(\'' + it.id + '\')">✏️ Edit</button>' +
+          '<button class="btn btn-danger btn-sm" onclick="deleteSaved(\'' + it.id + '\')">🗑</button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join("");
+  }
+  return '<div class="saved-group">' +
+    '<div class="saved-group-head">' +
+      '<div class="title">' + label +
+        ' <span class="src">' + items.length + ' data</span>' +
+        ' <span class="sks-badge-inline">' + groupSKS + ' SKS</span>' +
+      '</div>' +
+      '<div class="actions">' +
+        '<button class="btn btn-danger btn-sm" onclick="deleteGroup(\'' + sourceKey + '\')">🗑 Hapus Semua Grup Ini</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="table-wrap"><table><thead>' + thead + '</thead><tbody>' + rows + '</tbody></table></div>' +
+  '</div>';
+}
+
+/* =========================================================
+   EDIT & DELETE
+   ========================================================= */
+function openEditModal(id){
+  var item = savedItems.find(function(it){ return it.id === id; });
+  if(!item) return;
+  editingId = id;
+  var form = $("editForm");
+  var fields = [];
+  if(item.source === "matkul2026"){
+    fields = [["kode","Kode MK"],["mk","Mata Kuliah"],["hari","Hari"],["jam","Jam"],["kelas","Kelas"],["ruang","Ruang"],["dosen","Dosen Pengampu"],["sks","SKS"]];
+  } else if(item.source === "transkrip"){
+    fields = [["periode","Periode"],["program","Program"],["kode","Kode MK"],["mk","Mata Kuliah"],["sks","SKS"],["grade","Grade"],["bobot","Bobot"],["mutu","Mutu"]];
+  } else {
+    fields = [["semester","Semester"],["kode","Kode"],["mk","Nama Kuliah"],["sks","SKS"],["prasyarat","Prasyarat"]];
+  }
+  form.innerHTML = fields.map(function(f){
+    var key = f[0], label = f[1];
+    return '<div style="margin-bottom:10px">' +
+      '<label style="display:block;font-size:12px;font-weight:800;color:#6B5E2E;margin-bottom:4px">' + label + '</label>' +
+      '<input class="edit-input" id="edit-' + key + '" value="' + escapeAttr(item[key]) + '">' +
+    '</div>';
+  }).join("");
+  $("modalEdit").classList.add("show");
+}
+
+function closeEditModal(){
+  $("modalEdit").classList.remove("show");
+  editingId = null;
+}
+
+function confirmEdit(){
+  if(!editingId) return;
+  var item = savedItems.find(function(it){ return it.id === editingId; });
+  if(!item) return;
+  var inputs = document.querySelectorAll("#editForm .edit-input");
+  Array.prototype.forEach.call(inputs, function(inp){
+    var key = inp.id.replace("edit-","");
+    var val = inp.value;
+    if(key === "sks" && !isNaN(Number(val))) val = Number(val);
+    item[key] = val;
+  });
+  persist();
+  renderSaved();
+  closeEditModal();
+  showToast("Data berhasil diperbarui");
+}
+
+function deleteSaved(id){
+  if(!confirm("Yakin ingin menghapus data ini dari Data Tersimpan?")) return;
+  savedItems = savedItems.filter(function(it){ return it.id !== id; });
+  persist();
+  renderSaved();
+  showToast("Data dihapus dari tersimpan");
+}
+
+function deleteGroup(sourceKey){
+  if(!confirm("Yakin ingin menghapus SEMUA data dari grup ini?")) return;
+  savedItems = savedItems.filter(function(it){ return it.source !== sourceKey; });
+  persist();
+  renderSaved();
+  showToast("Grup data dihapus");
+}
+
+function clearAllSaved(){
+  if(!confirm("Yakin ingin menghapus SEMUA data tersimpan? Tindakan ini tidak bisa dibatalkan.")) return;
+  savedItems = [];
+  persist();
+  renderSaved();
+  showToast("Semua data tersimpan dihapus");
+}
+
+/* =========================================================
+   NAVIGASI
+   ========================================================= */
+function switchView(view){
+  var navButtons = document.querySelectorAll("#mainNav button");
+  Array.prototype.forEach.call(navButtons, function(b){
+    b.classList.toggle("active", b.dataset.view === view);
+  });
+  var views = document.querySelectorAll(".view");
+  Array.prototype.forEach.call(views, function(v){
+    v.classList.toggle("active", v.id === "view-" + view);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+document.querySelectorAll("#mainNav button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    switchView(btn.dataset.view);
+  });
+});
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+function showToast(msg, isError){
+  var t = $("toast");
+  var m = $("toastMsg");
+  var tick = t.querySelector(".tick");
+  m.textContent = msg;
+  tick.textContent = isError ? "!" : "✓";
+  tick.style.background = isError ? "#EF9A9A" : "var(--yellow)";
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  renderMatkul2026();
+  renderTranskrip();
+  renderKurikulum();
+  loadPersisted();
+  renderSaved();
+  updateCounts();
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
